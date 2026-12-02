@@ -36,15 +36,16 @@ verify.py        # 站点校验脚本
 python deploy_prod.py   # 需要 Netlify auth token
 ```
 
-**国内站（阿里云 ECS 47.111.123.161）**：
+**国内站（阿里云 ECS）**：
 ```bash
 python cn_transform.py  # 重新生成 cn-build/
 # 然后将 cn-build/ 下的 HTML 同步到服务器 /var/www/qijiastone/
 ```
 
 nginx 配置见服务器 `/etc/nginx/conf.d/qijia.conf`（含中文默认跳转 map）。
+服务器 IP、SSH 凭据等基础设施信息不在此仓库中，请通过安全渠道单独保管。
 
 ## 注意
 
-- 本仓库为私有仓库，包含公司商务信息与备案资料，请勿公开。
 - 图片素材总量约 600MB，克隆时请使用 `git clone` 完整拉取。
+- ICP 备案号为法定公开信息（网站页脚依法悬挂），脚本中的备案号仅用于生成页脚，不含任何私密凭据。
