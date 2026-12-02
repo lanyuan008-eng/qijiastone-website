@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Local secrets / tokens (never commit)
+*_token
+*secret*
+nf_token
+gh_token
+*.pem
+*.key
+
+# Local test artifacts
+*.log
