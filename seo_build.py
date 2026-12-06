@@ -11,9 +11,12 @@ Idempotent: safe to re-run.
 import json
 import os
 import re
+import subprocess
+from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, "site")
+SITEMAP = os.path.join(SITE, "sitemap.xml")
 
 # ---------------------------------------------------------------- FAQ content
 FAQ = [
@@ -421,6 +424,65 @@ def inject_product(path, name, description, image, url):
     inject_head(path, ld_script(node), '"@type":"Product"')
 
 
+def _site_rel(rel_path):
+    return os.path.join("site", rel_path.replace("/", os.sep))
+
+
+def _mtime_date(rel_path):
+    full = os.path.join(SITE, rel_path.replace("/", os.sep))
+    return date.fromtimestamp(os.path.getmtime(full)).isoformat()
+
+
+def _git(*args):
+    try:
+        res = subprocess.run(
+            ["git", "-C", ROOT] + list(args),
+            capture_output=True, text=True, timeout=15,
+        )
+        return res.stdout.strip() if res.returncode == 0 else ""
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def last_modified(rel_path):
+    """Real modification date for a page.
+
+    Uncommitted edits use the working-tree mtime; committed files use the
+    commit date, because a fresh checkout resets every mtime to checkout time.
+    """
+    tracked = _site_rel(rel_path)
+    dirty = _git("status", "--porcelain", "--", tracked)
+    if dirty:
+        return _mtime_date(rel_path)
+    committed = _git("log", "-1", "--format=%cd", "--date=short", "--", tracked)
+    return committed or _mtime_date(rel_path)
+
+
+def write_sitemap():
+    """Refresh <lastmod> on every <loc> from the page's real modification date."""
+    if not os.path.exists(SITEMAP):
+        print("  sitemap.xml not found, skipped")
+        return
+    xml = open(SITEMAP, encoding="utf-8").read()
+
+    def repl(match):
+        block = match.group(0)
+        loc = re.search(r"<loc>([^<]+)</loc>", block)
+        if not loc:
+            return block
+        path = loc.group(1).strip().split("qijiastone.com", 1)[-1]
+        rel = "index.html" if path in ("", "/") else path.strip("/") + "/index.html"
+        if not os.path.exists(os.path.join(SITE, rel.replace("/", os.sep))):
+            return block
+        block = re.sub(r"\n?<lastmod>[^<]*</lastmod>", "", block)
+        return block.replace("</loc>", "</loc>\n<lastmod>%s</lastmod>" % last_modified(rel), 1)
+
+    xml = re.sub(r"<url>[\s\S]*?</url>", repl, xml)
+    with open(SITEMAP, "w", encoding="utf-8") as f:
+        f.write(xml)
+    print("  wrote sitemap.xml (%d urls, %d lastmod)" % (xml.count("<loc>"), xml.count("<lastmod>")))
+
+
 def main():
     print("== stylesheet ==")
     with open(os.path.join(SITE, "seo.css"), "w", encoding="utf-8") as f:
@@ -475,6 +537,7 @@ def main():
     with open(os.path.join(SITE, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(LLMS)
     print("  wrote robots.txt, llms.txt")
+    write_sitemap()
     print("done")
 
 
