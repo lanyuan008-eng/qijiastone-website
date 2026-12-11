@@ -1,0 +1,515 @@
+/* ============================================================
+   Qijia Stone - visual refinement layer
+   Style only. No copy, links, markup or SEO metadata changes.
+   Loaded after the generated bundles so these rules win by order.
+   ============================================================ */
+
+:root {
+  --qj-ink: #1d211f;
+  --qj-paper: #faf9f5;
+  --qj-muted: #6e736f;
+  --qj-gold: #9b7b48;
+  --qj-maroon: #8c2b3d;
+  --qj-line: rgba(29, 33, 31, .10);
+  --qj-line-strong: rgba(29, 33, 31, .16);
+  --qj-r-card: 12px;
+  --qj-r-frame: 3px;
+  --qj-pad-x: clamp(20px, 5vw, 72px);
+  --qj-sec-y: clamp(52px, 8vw, 116px);
+  --qj-ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+/* ---------- 1. base rendering ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+main h1, main h2, .cta-band h2 { text-wrap: balance; }
+
+/* CJK glyphs fill the em box, so the tight Latin leading collides on zh pages;
+   1.02 / 1.12 keeps the editorial feel and clears the glyphs. */
+main h1 { line-height: 1.02; }
+main h2 { line-height: 1.12; }
+main h3 { line-height: 1.2; }
+
+.page-hero h1 + p,
+.detail-hero h1 + p,
+.stone-guide h1 + p { margin-top: 18px; }
+
+/* Chinese pages are identified by the language switch pointing back to "/"
+   (the zh pages still carry lang="en", which must not be changed here). */
+html:has(.site-header .language[href="/"]) main h1,
+html:has(.site-header .language[href="/"]) main h2,
+html:has(.site-header .language[href="/"]) main h3,
+html:has(.site-header .language[href="/"]) .cta-band h2,
+html:has(.site-header .language[href="/"]) .qj-faq__title {
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+}
+/* pretty is only for running prose; on narrow card copy it adds lines */
+.home-intro p, .stone-guide p, .qj-faq__a p, .qj-faq__intro, figcaption { text-wrap: pretty; }
+img { max-width: 100%; }
+
+::selection { background: rgba(140, 43, 61, .14); color: var(--qj-ink); }
+
+:where(a, button, summary):focus-visible {
+  outline: 2px solid var(--qj-gold);
+  outline-offset: 3px;
+}
+
+a { transition: color .22s var(--qj-ease), opacity .22s var(--qj-ease); }
+
+/* ---------- 2. vertical rhythm ---------- */
+.detail-info,
+.enquiry-section,
+.variety-section,
+.company-metrics,
+.company-licenses,
+.process-journey,
+.contact-layout,
+.home-intro,
+.home-products,
+.workflow,
+.photo-journal,
+.legal-page,
+.processing-finishes,
+.project-gallery-group,
+.qj-faq {
+  padding-block: var(--qj-sec-y);
+}
+
+/* .detail-hero carries no padding of its own (its boxes do), so only the
+   page hero gets the new top/bottom rhythm */
+.page-hero {
+  padding-top: clamp(88px, 9.5vw, 132px);
+  padding-bottom: var(--qj-sec-y);
+}
+
+/* ---------- 3. eyebrow / labels ---------- */
+.eyebrow,
+.section-index,
+.stone-guide__eyebrow,
+.qj-faq__eyebrow {
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: .18em;
+  color: var(--qj-gold);
+}
+
+.section-index { gap: 12px; }
+
+/* ---------- 4. header ---------- */
+.site-header { border-bottom: 1px solid var(--qj-line); }
+
+.site-header nav a { letter-spacing: .06em; }
+
+.nav-cta {
+  letter-spacing: .12em;
+  border-width: 1px;
+  transition: background-color .25s var(--qj-ease), color .25s var(--qj-ease),
+              border-color .25s var(--qj-ease);
+}
+.nav-cta:hover { background-color: var(--qj-maroon); color: #fff; border-color: var(--qj-maroon); }
+
+/* ---------- 5. hero ---------- */
+.hero .eyebrow,
+.hero-copy .eyebrow {
+  color: #f1e5cd;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .62);
+}
+
+.hero-copy > p:not(.eyebrow) {
+  color: rgba(255, 255, 255, .94);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, .42);
+  max-width: 54ch;
+}
+
+.hero-caption {
+  right: auto;
+  left: var(--qj-pad-x);
+  bottom: 26px;
+  font-size: 9.5px;
+  letter-spacing: .16em;
+  padding: 9px 12px;
+  border-radius: var(--qj-r-frame);
+  background-color: rgba(21, 25, 23, .72);
+  color: #f4f2ee;
+  backdrop-filter: blur(2px);
+}
+
+@media (min-width: 901px) {
+  .hero-caption { left: auto; right: 236px; }
+}
+
+@media (max-width: 700px) {
+  .hero-caption { left: 20px; bottom: 20px; font-size: 9px; }
+}
+
+/* ---------- 6. section headers ---------- */
+.home-section-header {
+  gap: clamp(24px, 4vw, 57.6px);
+  padding-bottom: clamp(28px, 3vw, 43px);
+  border-bottom: 1px solid var(--qj-line);
+}
+
+.home-section-header h2 {
+  letter-spacing: -.022em;
+  line-height: 1.02;
+}
+
+.home-section-header p {
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--qj-muted);
+  max-width: 40ch;
+}
+
+/* ---------- 7. media cards ---------- */
+.variety-card {
+  border-radius: var(--qj-r-card);
+  box-shadow: 0 1px 2px rgba(29, 33, 31, .06), 0 18px 40px -28px rgba(42, 36, 31, .45);
+  transition: box-shadow .4s var(--qj-ease), transform .4s var(--qj-ease);
+}
+.variety-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgba(29, 33, 31, .08), 0 26px 54px -26px rgba(42, 36, 31, .5);
+}
+
+.variety-main,
+.variety-card > img {
+  border-radius: var(--qj-r-card);
+}
+
+.variety-name {
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .5);
+}
+
+.variety-hot { border-radius: 0 0 var(--qj-r-card) 0; }
+
+.variety-more {
+  border-radius: 999px;
+  transition: transform .35s var(--qj-ease), box-shadow .35s var(--qj-ease);
+}
+
+.home-product-card {
+  border-radius: var(--qj-r-card);
+  overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 1px 2px rgba(29, 33, 31, .05), 0 22px 48px -34px rgba(42, 36, 31, .55);
+  transition: box-shadow .45s var(--qj-ease), transform .45s var(--qj-ease);
+}
+.home-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 6px rgba(29, 33, 31, .07), 0 30px 60px -32px rgba(42, 36, 31, .5);
+}
+.home-product-card figure { margin: 0; overflow: hidden; }
+.home-product-card img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  transition: transform .6s var(--qj-ease);
+}
+.home-product-card:hover img { transform: scale(1.03); }
+
+.home-product-card__link {
+  letter-spacing: .06em;
+  text-underline-offset: 4px;
+}
+
+.project-case-tile img,
+.project-case-tile > figure img { transition: transform .6s var(--qj-ease); }
+.project-case-tile:hover img { transform: scale(1.02); }
+
+.project-case-tile figcaption {
+  letter-spacing: .16em;
+  align-items: baseline;
+  gap: 10px;
+}
+
+/* ---------- 8. figure captions ---------- */
+figcaption { letter-spacing: .01em; }
+
+.stone-guide__hero figcaption {
+  width: 100%;
+  max-width: 46ch;
+  margin-top: 12px;
+  font-size: 12.5px;
+  line-height: 1.68;
+  color: var(--qj-muted);
+}
+
+.project-cases-hero__main figcaption {
+  font-size: 10px;
+  line-height: 1.55;
+  letter-spacing: .01em;
+}
+.project-cases-hero__main figcaption span {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 9px;
+  letter-spacing: .18em;
+  opacity: .66;
+}
+
+.project-cases-hero__detail figcaption {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+.project-cases-hero__detail figcaption span { letter-spacing: .16em; }
+
+/* ---------- 9. buttons & inline links ---------- */
+.button,
+.stone-guide__cta {
+  letter-spacing: .13em;
+  transition: background-color .25s var(--qj-ease), color .25s var(--qj-ease),
+              border-color .25s var(--qj-ease), transform .25s var(--qj-ease);
+}
+.button:hover,
+.stone-guide__cta:hover { transform: translateY(-1px); }
+
+.button-dark:hover { filter: brightness(1.12); }
+
+.button-light:hover { background-color: #fff; color: var(--qj-ink); }
+
+.home-product-card__link:hover,
+.stone-guide__related-ranges a:hover,
+.material-guide-links a:hover { color: var(--qj-ink); }
+
+.material-guide-links a { text-underline-offset: 4px; }
+
+/* link strips under page heroes */
+.product-range-nav {
+  align-items: flex-start;
+  padding-block: 26px;
+  border-bottom: 1px solid var(--qj-line);
+}
+.product-range-nav > p {
+  flex: 0 0 262px;
+  max-width: 262px;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  letter-spacing: .01em;
+  color: var(--qj-muted);
+}
+.product-range-nav ul,
+.material-guide-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin: 0;
+}
+.product-range-nav a,
+.material-guide-links a {
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: .01em;
+}
+
+.material-guide-links { padding-block: 30px; }
+.material-guide-links > p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: .01em;
+}
+
+/* ---------- 10. workflow / feature tiles ---------- */
+.workflow li,
+.workflow article,
+.workflow > div > div {
+  border-radius: var(--qj-r-card);
+}
+
+/* ---------- 11. photo journal ---------- */
+.photo-journal__hint {
+  font-size: 10px;
+  letter-spacing: .16em;
+  color: var(--qj-muted);
+  opacity: .85;
+}
+
+/* ---------- 12. guide cards ---------- */
+.finish-guide__grid > li {
+  border-radius: 10px;
+  padding: 24px 22px 26px;
+  transition: border-color .3s var(--qj-ease), box-shadow .3s var(--qj-ease),
+              transform .3s var(--qj-ease);
+}
+.finish-guide__grid > li:hover {
+  border-color: rgba(155, 123, 72, .5);
+  box-shadow: 0 18px 40px -30px rgba(42, 36, 31, .55);
+  transform: translateY(-2px);
+}
+
+/* ---------- 13. material page ---------- */
+.stone-guide__related-ranges {
+  display: grid;
+  grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.stone-guide__related-ranges > p {
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--qj-muted);
+}
+.stone-guide__related-ranges ul { margin: 0; }
+.stone-guide__related-ranges li + li { margin-top: 8px; }
+.stone-guide__related-ranges a { text-underline-offset: 4px; }
+
+.stone-guide__checks {
+  border-radius: var(--qj-r-card);
+  box-shadow: 0 1px 2px rgba(29, 33, 31, .05), 0 24px 50px -40px rgba(42, 36, 31, .5);
+}
+
+.stone-guide__brief { border-top: 1px solid var(--qj-line); }
+
+/* ---------- 14. contact form ---------- */
+.inquiry-form label,
+.form-field--wide {
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: #3f4742;
+}
+
+.inquiry-form input,
+.inquiry-form select,
+.inquiry-form textarea {
+  padding-top: 14px;
+  padding-bottom: 12px;
+  transition: border-color .25s var(--qj-ease), background-color .25s var(--qj-ease);
+}
+.inquiry-form input:focus,
+.inquiry-form select:focus,
+.inquiry-form textarea:focus {
+  border-bottom-color: var(--qj-maroon);
+}
+
+.consent { font-size: 11px; line-height: 1.6; color: var(--qj-muted); }
+
+.inquiry-group { border-top-color: var(--qj-line-strong); }
+
+@media (min-width: 901px) {
+  .contact-layout > aside {
+    position: sticky;
+    top: 112px;
+    align-self: start;
+    height: auto;
+    padding-right: 28px;
+    border-right: 1px solid var(--qj-line);
+  }
+}
+
+/* ---------- 15. projects page ---------- */
+@media (min-width: 901px) {
+  .project-cases-hero { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); }
+  .project-cases-hero__copy h1 {
+    font-size: clamp(32px, 2.95vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -.025em;
+  }
+  .project-cases-hero__copy { min-width: 0; }
+}
+
+.project-cases-hero__main,
+.project-cases-hero__detail,
+.project-case-tile {
+  border-radius: var(--qj-r-frame);
+  overflow: hidden;
+}
+
+.product-brief__checklist > li { border-top-color: var(--qj-line-strong); }
+
+/* ---------- 16. CTA band + footer ---------- */
+.cta-band {
+  border-top: 1px solid rgba(255, 255, 255, .06);
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+.cta-band h2 { letter-spacing: -.028em; line-height: 1.02; }
+
+footer {
+  background-color: #141412;
+  background-image: none;
+  column-gap: clamp(28px, 3.2vw, 52px);
+  grid-template-columns: 1.55fr 1fr 1fr .8fr;
+}
+
+footer > small { grid-column: 1 / -1; }
+
+.footer-contact,
+.footer-contact__phone-cont {
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: #b7bbb5;
+}
+
+.footer-contact span { display: block; }
+
+.footer-contact a { color: #e9e7e1; }
+.footer-contact a:hover { color: #fff; }
+
+footer a { text-underline-offset: 4px; }
+
+/* ---------- 17. fixed side dock (contact) ---------- */
+/* The vertical dock sits in the page margin on desktop. Below 900px it lands
+   on top of body copy, so it is not shown there: the header menu and the
+   WhatsApp button both reach the same enquiry form. */
+@media (max-width: 900px) {
+  .social-dock { display: none; }
+}
+
+/* ---------- 18. mobile ---------- */
+@media (max-width: 760px) {
+  .home-section-header { gap: 18px; padding-bottom: 24px; }
+  .home-section-header h2 { line-height: 1.06; }
+
+  .hero-copy > p:not(.eyebrow) { font-size: 15px; line-height: 1.65; }
+
+  .hero-caption { max-width: calc(100vw - 40px); }
+
+  .home-product-card h3 { font-size: 1.75rem; }
+
+  .stone-guide__related-ranges { grid-template-columns: 1fr; gap: 14px; }
+  .stone-guide__related-ranges > p { padding-bottom: 4px; }
+
+  .finish-guide__grid > li { padding: 20px 18px 22px; }
+
+  .project-cases-hero__main figcaption,
+  .project-cases-hero__detail figcaption { font-size: 10px; }
+
+  .stone-guide__hero figcaption { font-size: 12px; }
+
+  .stone-guide__breadcrumb {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 14px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .stone-guide__breadcrumb ol { min-width: 0; }
+  .stone-guide__breadcrumb > a { align-self: start; justify-self: end; }
+
+  .inquiry-form label, .form-field--wide { font-size: 10.5px; }
+}
+
+/* ---------- 19. reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .variety-card, .home-product-card, .finish-guide__grid > li,
+  .button, .nav-cta, .stone-guide__cta, .home-product-card img,
+  .project-case-tile img { transition: none; }
+  .variety-card:hover, .home-product-card:hover,
+  .finish-guide__grid > li:hover { transform: none; }
+  .home-product-card:hover img, .project-case-tile:hover img { transform: none; }
+}
