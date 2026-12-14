@@ -596,6 +596,17 @@ footer a { text-underline-offset: 4px; }
   .qj-hover-hint { display: none; }
 }
 
+/* A tapped card can keep focus after its detail panel closes (iOS Safari, and
+   the close handler returns focus to the image button). The shell's own
+   `body:has(.variety-card:focus-within){overflow:hidden}` then keeps the body
+   locked, which on iOS freezes page scrolling. Only lock while a panel is
+   actually open. */
+@media (max-width: 540px) {
+  body:has(:is(.variety-grid--home, .variety-grid--products) .variety-card:focus-within:not(.is-open)) {
+    overflow: visible;
+  }
+}
+
 /* ---------- 20. reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .variety-card, .home-product-card, .finish-guide__grid > li,
