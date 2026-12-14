@@ -607,6 +607,29 @@ footer a { text-underline-offset: 4px; }
   }
 }
 
+/* Safari before scroll-driven animations (and any engine without them) must
+   not sit at the 0% frame of these reveals: the figure would stay shifted and
+   clipped, the off-canvas copy offset. Show the finished state instead. */
+@supports not (animation-timeline: view()) {
+  .reveal-section,
+  .home-products-editorial > a,
+  .product-showcase__item figure,
+  .product-showcase__copy {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* content-visibility: auto skips layout and paint for these stacked sections,
+   which can paint a blank panel with a lazy image still pending. The page is
+   short enough that rendering them normally is cheaper than the blank. */
+.product-showcase__item {
+  content-visibility: visible;
+  contain-intrinsic-size: none;
+}
+
 /* ---------- 20. reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .variety-card, .home-product-card, .finish-guide__grid > li,
