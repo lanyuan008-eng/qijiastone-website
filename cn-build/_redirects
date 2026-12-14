@@ -1,3 +1,21 @@
+# Legacy URLs that Google still surfaces -> 301 to current pages (2026-12-11)
+# Both the bare and trailing-slash forms of each old path are covered.
+# Targets are the canonical (no trailing slash) URLs confirmed 200 before writing.
+/products/g603-granite          /materials/g603-sesame-white   301!
+/products/g603-granite/         /materials/g603-sesame-white   301!
+/products/g654-granite          /materials/g654-sesame-black   301!
+/products/g654-granite/         /materials/g654-sesame-black   301!
+/products/g682-granite          /materials/g682-yellow-rust    301!
+/products/g682-granite/         /materials/g682-yellow-rust    301!
+/products/wave-granite          /products                      301!
+/products/wave-granite/         /products                      301!
+/products/granite-countertops   /products/countertops          301!
+/products/granite-countertops/  /products/countertops          301!
+/guides                         /guides/granite-finishes       301!
+/guides/                        /guides/granite-finishes       301!
+/zh/guides                      /zh/guides/granite-finishes    301!
+/zh/guides/                     /zh/guides/granite-finishes    301!
+
 /*  /404.html  404
 /about  /about/index.html  200!
 /about/  /about/index.html  200
