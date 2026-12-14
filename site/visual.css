@@ -607,6 +607,27 @@ footer a { text-underline-offset: 4px; }
   }
 }
 
+/* The phone detail panel used to show copy only: the export keeps the photo
+   on the card button, so stone-details.js drops that same card image into the
+   panel. It only renders for an open panel at phone widths, which leaves the
+   desktop hover panel untouched. Square box, object-fit contain, so the whole
+   slab stays visible; the max-height keeps the panel inside short screens. */
+.variety-detail-image { display: none; }
+
+@media (max-width: 540px) {
+  .variety-card.is-open .variety-detail-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    max-height: max(96px, calc(100dvh - 300px));
+    margin: 0 0 10px;
+    border-radius: 14px;
+    background: #f2f0ea;
+    object-fit: contain;
+  }
+}
+
 /* Safari before scroll-driven animations (and any engine without them) must
    not sit at the 0% frame of these reveals: the figure would stay shifted and
    clipped, the off-canvas copy offset. Show the finished state instead. */

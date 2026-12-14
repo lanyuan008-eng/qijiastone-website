@@ -7,6 +7,40 @@
   var MQ = window.matchMedia("(max-width: 540px)");
   var opened = null;
 
+  /* The phone panel lists the stone copy but no photo, because the exported
+     markup carries the picture on the card only. Reuse that same card image
+     inside the panel: no new asset, no new claim. */
+  function ensureImage(card) {
+    var panel = card.querySelector(".variety-hover");
+    var main = card.querySelector(".variety-main-trigger img");
+    if (!panel || !main) return;
+    if (panel.querySelector(".variety-detail-image")) return;
+
+    var src = main.currentSrc || main.getAttribute("src") ||
+      main.getAttribute("data-original-src");
+    if (!src) return;
+
+    var img = document.createElement("img");
+    img.className = "variety-detail-image";
+    img.setAttribute("decoding", "async");
+    img.setAttribute("width", "1600");
+    img.setAttribute("height", "1600");
+    if (main.alt) img.alt = main.alt;
+
+    var srcset = main.getAttribute("srcset");
+    if (srcset) {
+      img.setAttribute("srcset", srcset);
+      img.setAttribute("sizes", "(max-width: 540px) 92vw, 40vw");
+    }
+    var original = main.getAttribute("data-original-src");
+    if (original) img.setAttribute("data-original-src", original);
+    img.src = src;
+
+    var heading = panel.querySelector(".variety-hover__heading");
+    if (heading && heading.nextSibling) panel.insertBefore(img, heading.nextSibling);
+    else panel.insertBefore(img, panel.firstChild);
+  }
+
   function close(card, restoreFocus) {
     if (!card || !card.classList.contains("is-open")) return;
     card.classList.remove("is-open");
@@ -41,6 +75,7 @@
     card.classList.add("is-open");
     trigger.setAttribute("aria-expanded", "true");
     opened = card;
+    ensureImage(card);
   }
 
   document.addEventListener("click", function (e) {
