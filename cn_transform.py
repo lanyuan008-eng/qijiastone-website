@@ -73,6 +73,26 @@ WA_BLOCK_RE = re.compile(
     r"<!-- =+\s*\n\s*Qijia Stone · WhatsApp.*?</script>", re.S)
 ICP_SMALL_RE = re.compile(r"<small>© 2026 Qijia Stone \(Nan&#x27;an\) Co\., Ltd\.</small>")
 
+# The export writes the attribute as `hrefLang` (capital L, Next.js style) and can
+# order it before or after `href`, so match the whole <link> tag case-insensitively.
+LINK_TAG_RE = re.compile(r"<link\b[^>]*>", re.I)
+DOMAIN_RE = re.compile(r"(https://(?:www\.)?)qijiastone\.com", re.I)
+
+def rewrite_alternates(html):
+    """Point every alternate/hreflang <link> at the .cn domain."""
+    hits = []
+
+    def fix(m):
+        tag = m.group(0)
+        if "alternate" not in tag.lower() and "hreflang" not in tag.lower():
+            return tag
+        new = DOMAIN_RE.sub(r"\1qijiastone.cn", tag)
+        if new != tag:
+            hits.append(new)
+        return new
+
+    return LINK_TAG_RE.sub(fix, html), len(hits)
+
 def transform(html, path):
     orig = html
     # 1. swap WhatsApp snippet for WeChat snippet
@@ -88,13 +108,15 @@ def transform(html, path):
     html, n = ICP_SMALL_RE.subn(icp_small, html, count=1)
     if n == 0:
         print(f"  WARN {path}: copyright small not found, ICP not added")
-    # 3. canonical / og:url / hreflang -> .cn (keep any path)
+    # 3. canonical / og:url -> .cn (keep any path)
     html = re.sub(r'(<link rel="canonical" href="https://(?:www\.)?)qijiastone\.com([^"]*")',
                   r"\1qijiastone.cn\2", html)
     html = re.sub(r'(<meta property="og:url" content="https://(?:www\.)?)qijiastone\.com([^"]*")',
                   r"\1qijiastone.cn\2", html)
-    html = re.sub(r'(hreflang="[^"]*" href="https://(?:www\.)?)qijiastone\.com([^"]*")',
-                  r"\1qijiastone.cn\2", html)
+    # 4. alternate/hreflang links -> .cn
+    html, n = rewrite_alternates(html)
+    if n == 0:
+        print(f"  WARN {path}: no alternate/hreflang link found")
     return html
 
 def main():

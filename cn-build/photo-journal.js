@@ -113,11 +113,33 @@
         var img = el.querySelector('img');
         var next = imgSrc(index, 1280);
         var srcset = imgSrc(index, 640) + ' 640w, ' + next + ' 1280w';
-        if (img.getAttribute('src') !== next) {
+
+        function apply() {
           img.src = next;
           img.srcset = srcset;
           img.alt = label;
-          img.loading = offset === 0 ? 'eager' : 'lazy';
+          // the rail keeps every frame in play, so none of them may flash
+          img.loading = 'eager';
+        }
+
+        if (!img.getAttribute('src')) {
+          apply();
+        } else if (img.getAttribute('src') !== next) {
+          // Decode the incoming frame off-DOM first: swapping src on the
+          // visible <img> paints a blank square until the new file decodes,
+          // which is what a phone sees on every autoplay step.
+          var pre = new Image();
+          pre.srcset = srcset;
+          pre.src = next;
+          var done = false;
+          var finish = function () {
+            if (done) return;
+            done = true;
+            apply();
+          };
+          if (pre.decode) pre.decode().then(finish, finish);
+          else finish();
+          setTimeout(finish, 1200);
         }
 
         var cap = el.querySelector('.photo-journal__caption');
