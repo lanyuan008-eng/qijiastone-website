@@ -8,6 +8,8 @@ import sys
 import urllib.error
 import urllib.request
 
+import sitemap_build
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE_DIR = os.path.join(ROOT, "site")
 TOKEN = open("/tmp/nf_token").read().strip()
@@ -44,6 +46,13 @@ def walk():
 
 
 def main():
+    # lastmod must ship with the deploy it describes: refresh before the digest walk.
+    print("== sitemap ==", flush=True)
+    sitemap_changed, _rows = sitemap_build.write()
+    if sitemap_changed:
+        print("  NOTE: site/sitemap.xml was stale and has been refreshed — "
+              "commit it so the repo matches production", flush=True)
+
     files, digest = walk()
     print("local files:", len(files), flush=True)
 
