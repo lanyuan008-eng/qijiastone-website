@@ -6,7 +6,6 @@
 (function () {
   var MQ = window.matchMedia("(max-width: 540px)");
   var opened = null;
-  var prevOverflow = null;
 
   function close(card, restoreFocus) {
     if (!card || !card.classList.contains("is-open")) return;
@@ -16,8 +15,6 @@
       trigger.setAttribute("aria-expanded", "false");
       if (restoreFocus) trigger.focus({ preventScroll: true });
     }
-    document.body.style.overflow = prevOverflow || "";
-    prevOverflow = null;
     if (opened === card) opened = null;
   }
 
@@ -43,8 +40,6 @@
 
     card.classList.add("is-open");
     trigger.setAttribute("aria-expanded", "true");
-    prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     opened = card;
   }
 
