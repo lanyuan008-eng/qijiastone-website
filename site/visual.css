@@ -504,7 +504,99 @@ footer a { text-underline-offset: 4px; }
   .inquiry-form label, .form-field--wide { font-size: 10.5px; }
 }
 
-/* ---------- 19. reduced motion ---------- */
+/* ---------- 19. small screens (390 / 320) ---------- */
+/* The four-column footer cannot fit a phone: the NOTICE column fell off the
+   right edge and LOCATION / CONTACT broke into one word per line. Stack it. */
+@media (max-width: 760px) {
+  footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 22px;
+  }
+  footer .footer-brand { grid-column: 1 / -1; }
+  footer > div > b { display: block; margin-bottom: 6px; }
+  .footer-contact { font-size: 12px; line-height: 1.66; }
+  .footer-contact span { overflow-wrap: break-word; }
+
+  /* /products left a fixed 262px label beside an 80px link column; stack
+     the nav so the range links get the full width. */
+  .product-range-nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding-block: 22px;
+  }
+  .product-range-nav > p { flex: 0 0 auto; max-width: none; }
+  .product-range-nav ul { gap: 8px 20px; }
+
+  /* The material name was nowrap inside a clipped overlay, so long names
+     were cut at the card edge and pushed the CORE tag out. Let it wrap. */
+  .variety-grid--home .variety-name h3,
+  .variety-grid--products .variety-name h3 { white-space: normal; }
+  .variety-name { padding: 14px 10px 10px; gap: 5px 8px; }
+  .variety-name h3 { font-size: 13.5px; line-height: 1.24; }
+  .variety-card--featured .variety-name:after { font-size: 6.5px; letter-spacing: .12em; }
+
+  /* The Popular badge hangs 17px past the card corner and lost its edge
+     against the screen; tuck it inside the photo instead. */
+  .variety-hot { top: 6px; right: 6px; width: 30px; height: 30px; }
+
+  /* .product-brief carries max(6vw, 4rem) right padding against 6vw left,
+     which left the text column short and visibly off-centre. */
+  .product-brief { padding-right: 6vw; padding-left: 6vw; }
+}
+
+@media (max-width: 560px) {
+  /* Reserve room at the end of the page so the fixed WhatsApp button no
+     longer sits on the last footer lines. */
+  footer {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+  footer .footer-brand { grid-column: auto; }
+  .footer-contact { font-size: 12.5px; }
+
+  /* Trim the button a little as well, so it covers less of the copy. */
+  html body #qj-wa {
+    width: 52px;
+    height: 52px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  html body #qj-wa svg { width: 26px; height: 26px; }
+
+  /* Inquiry fields: 44px inputs with a 20px label margin and 24px between
+     rows read as too airy on a phone. */
+  .inquiry-form label { margin-bottom: 10px; }
+  .inquiry-form input,
+  .inquiry-form select,
+  .inquiry-form textarea { padding-top: 11px; padding-bottom: 9px; }
+  .inquiry-form .form-grid { row-gap: 8px; }
+  .inquiry-form .inquiry-group { padding-top: 2px; }
+}
+
+/* On 320-380px cards the CORE tag squeezed names into three lines; give it
+   its own row so the name keeps two. */
+@media (max-width: 380px) {
+  .variety-card--featured .variety-name { flex-wrap: wrap; }
+  .variety-card--featured .variety-name > span { flex: 0 0 auto; }
+  .variety-card--featured .variety-name h3 { flex: 1 1 0; min-width: 0; }
+  .variety-card--featured .variety-name:after {
+    flex: 1 0 100%;
+    margin-left: 0;
+    text-align: right;
+  }
+  .variety-name h3 { font-size: 13px; }
+}
+
+/* Touch devices have no hover, so the "Hover over an image" wording is
+   simply wrong there; the material details are not lost with it. */
+@media (hover: none) {
+  .qj-hover-hint { display: none; }
+}
+
+/* ---------- 20. reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .variety-card, .home-product-card, .finish-guide__grid > li,
   .button, .nav-cta, .stone-guide__cta, .home-product-card img,
