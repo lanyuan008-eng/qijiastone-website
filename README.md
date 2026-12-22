@@ -29,6 +29,7 @@ verify.py        # 站点校验脚本
 - 图片轮播：原生 JS 组件 `site/photo-journal.js`，24 张厂区照片自动生成 webp 缩略图（`site/about-gallery/thumbs/`）
 - SEO：FAQPage / LocalBusiness / Product 结构化数据、hreflang 多语言、sitemap.xml、llms.txt、放行 AI 爬虫的 robots.txt、IndexNow 推送
 - 国内合规：ICP 备案号 闽ICP备2026044801号-1（页脚悬挂），微信二维码咨询替代 WhatsApp
+- 统计：`site/` 36 个内容页 `<head>` 内加载 GA4（`G-VZKY2QVG3R`）与 `site/analytics.js`，事件 `whatsapp_click`、`generate_lead`（询价表单通过校验并提交）、`email_click`、`phone_click`；不涉及可见样式，`cn-build/` 目前未加（重跑 `cn_transform.py` 会从 site/ 继承）
 
 ## 部署
 
