@@ -11,6 +11,7 @@ Idempotent: safe to re-run.
 import json
 import os
 import re
+import tempfile
 
 import sitemap_build
 
@@ -249,7 +250,7 @@ LLMS = """# Qijia Stone (柒佳石材)
 - Location: Yuanxia Industrial Zone, Shijing Town, Nan'an, Fujian 362343, China
 - Founded: 2000
 - Export port: Xiamen, China (FOB); CIF and door-to-door available
-- Contact: qijiastone@gmail.com, +86-13960424398 (CN), +853-66992777 (EN/ZH)
+- Contact: qijiastone@gmail.com, +853-66992777
 - Working hours: Monday to Saturday, 08:00-18:00 (UTC+8)
 
 ## Products
@@ -262,6 +263,8 @@ LLMS = """# Qijia Stone (柒佳石材)
 
 ## Materials
 
+21 granite materials are available across the range, including these product pages:
+
 - [G603 Sesame White granite](https://qijiastone.com/materials/g603-sesame-white)
 - [G654 Sesame Black granite](https://qijiastone.com/materials/g654-sesame-black)
 - [G664 Luoyuan Red granite](https://qijiastone.com/materials/g664-luoyuan-red)
@@ -269,11 +272,14 @@ LLMS = """# Qijia Stone (柒佳石材)
 
 ## Buying information
 
-- Minimum order: quoted per 20ft container (about 20-25 tonnes, or 250-300 m2 by thickness); LCL trial orders possible.
-- Lead time: 15-25 days for standard slabs and panels after deposit and drawing approval; 25-40 days for larger projects.
+- Minimum order: quoted per 20ft container (about 20-25 tonnes, or 250-300 m² by thickness) for slabs, panels and memorials; LCL trial orders possible.
+- Lead time: 15-25 days for standard slabs, panels and memorials after deposit and drawing approval; 25-40 days for larger project orders.
+- Payment: 30% T/T deposit, balance against bill of lading copy; L/C at sight for project orders.
+- Shipping terms: FOB Xiamen; CIF and door-to-door terms can be quoted.
+- Samples: 100 × 100 mm or 150 × 150 mm samples of standard materials are free; the buyer covers courier cost, which is credited against the first order. Custom-finished or large-format samples are produced at cost.
+- Memorials: minimum order, lead time, payment and shipping terms are the same as slabs and panels.
 - Finishes (16): polished, flamed, bush-hammered, tumbled, brushed, honed, split-face, machine-cut, natural, sandblasted, acid-washed, combed, leathered, waterjet-cut, filled, chiseled.
 - Thickness: 18 mm, 20 mm, 30 mm standard, others to drawing.
-- Payment: 30% T/T deposit, balance against bill of lading copy; L/C at sight for projects.
 - Quality: batch inspection against approved sample, photo inspection report, third-party inspection on request.
 
 ## Guides
@@ -429,10 +435,18 @@ def write_sitemap():
     sitemap_build.write(SITEMAP)
 
 
+def write_text_atomic(path, text):
+    """Write via temp + os.replace so files hardlinked into cn-build/ stay untouched."""
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".seo-")
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, path)
+
+
 def main():
     print("== stylesheet ==")
-    with open(os.path.join(SITE, "seo.css"), "w", encoding="utf-8") as f:
-        f.write(CSS)
+    write_text_atomic(os.path.join(SITE, "seo.css"), CSS)
     print("  wrote seo.css")
 
     pages = [
@@ -478,10 +492,8 @@ def main():
         inject_product(p, name, desc, image, url)
 
     print("== robots / llms ==")
-    with open(os.path.join(SITE, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write(ROBOTS)
-    with open(os.path.join(SITE, "llms.txt"), "w", encoding="utf-8") as f:
-        f.write(LLMS)
+    write_text_atomic(os.path.join(SITE, "robots.txt"), ROBOTS)
+    write_text_atomic(os.path.join(SITE, "llms.txt"), LLMS)
     print("  wrote robots.txt, llms.txt")
     write_sitemap()
     print("done")
